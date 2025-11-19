@@ -1,21 +1,37 @@
 import pygame
 
 class GameView:
-    def __init__(self, screen):
+    def __init__(self, screen, model):
         self.screen = screen
-        self.player_pos = pygame.Vector2(self.screen.get_width() / 2, self.screen.get_height() / 2)
-    def draw(self, dt:float):
-        self.screen.fill("black")
+        self.model = model
+        self.tile_size = 120
 
-        pygame.draw.circle(self.screen, "red", self.player_pos, 40)
+    def draw(self):
+        """
+        Draw the board view
+        """
+        clock = pygame.time.Clock()
+        self.screen.fill((50, 50, 50))
 
-        keys = pygame.key.get_pressed()
+        board = self.model.board.grid
 
-        if keys[pygame.K_w]:
-            self.player_pos.y -= 300 * dt
-        if keys[pygame.K_s]:
-            self.player_pos.y += 300 * dt
-        if keys[pygame.K_a]:
-            self.player_pos.x -= 300 * dt
-        if keys[pygame.K_d]:
-            self.player_pos.x += 300 * dt
+        for i in range(3):
+            for j in range(3):
+                x = i * self.tile_size
+                y = j * self.tile_size
+
+                if (i%2 == 0) and (j%2 == 0):
+                    board[i][j] = "blue"
+                else:
+                    board[i][j] = "red"
+
+                # draw square tile or empty space
+                pygame.draw.rect(self.screen, (255, 255, 255), (x, y, self.tile_size, self.tile_size), 2)
+
+                if board[i][j]:
+                    color = (0, 0, 255) if board[i][j] == "blue" else (255, 0, 0)
+                    pygame.draw.circle(self.screen, color, (x+60, y+60), 30)
+
+        pygame.display.flip()
+        # limits FPS to 60
+        clock.tick(60)

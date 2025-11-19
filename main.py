@@ -1,14 +1,14 @@
-# TODO: Initialiser le modele, la vue et le controlleur
+# TODO: Build the Controller, Model and View
 import pygame
 from view.view import GameView
+from model.model import GameModel
 
 # pygame setup
 pygame.init()
 screen = pygame.display.set_mode((1280, 600))
-clock = pygame.time.Clock()
-dt = 0.0
 
-view = GameView(screen)
+model = GameModel()
+view = GameView(screen, model)
 
 running = True
 while running:
@@ -16,10 +16,6 @@ while running:
         if event.type == pygame.QUIT:
             running = False
 
-    view.draw(dt)
-    pygame.display.flip()
-    # limits FPS to 60
-    # dt is delta time in seconds since last frame, used for framerate independent physics
-    dt = clock.tick(60) / 1000
+    view.draw()
 
 pygame.quit()
