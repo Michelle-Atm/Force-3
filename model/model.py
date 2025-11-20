@@ -4,11 +4,11 @@ class GameModel:
     def __init__(self):
         self.board = Board()
         self.players = {
-            "blue": [RoundPiece("blue") for _ in range(3)],
-            "red": [RoundPiece("red") for _ in range(3)],
+            "black": [RoundPiece("black") for _ in range(3)],
+            "white": [RoundPiece("white") for _ in range(3)],
         }
         self.available = {
-            "blue": self.players["blue"][:],
-            "red": self.players["red"][:],
+            "black": self.players["black"][:],
+            "white": self.players["white"][:],
         }
-        self.current = "blue"
+        self.current = None # current color

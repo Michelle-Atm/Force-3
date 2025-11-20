@@ -3,9 +3,12 @@ import pygame
 from view.view import GameView
 from model.model import GameModel
 
-# pygame setup
+# Initialize pygame
 pygame.init()
-screen = pygame.display.set_mode((1280, 600))
+
+# Set the height and width
+size = [1080, 600]
+screen = pygame.display.set_mode(size)
 
 model = GameModel()
 view = GameView(screen, model)
