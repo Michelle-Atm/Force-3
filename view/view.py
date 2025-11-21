@@ -66,7 +66,7 @@ class GameView:
                 y = offset_y + i * self.tile_size
 
                 # Draw tile
-                pygame.draw.rect(self.screen, (240, 240, 240), (x, y, self.tile_size, self.tile_size))
+                pygame.draw.rect(self.screen, (0, 200, 0), (x, y, self.tile_size, self.tile_size))
 
                 # Draw content
                 self.draw_piece(cell, x, y)
@@ -82,12 +82,13 @@ class GameView:
         cy = y + self.tile_size // 2
 
         if cell == "black":
-            pygame.draw.circle(self.screen, (0, 0, 200), (cx, cy), 40)
+            pygame.draw.circle(self.screen, (0, 0, 0), (cx, cy), 40)
 
         elif cell == "white":
-            pygame.draw.circle(self.screen, (220, 0, 0), (cx, cy), 40)
+            pygame.draw.circle(self.screen, (255, 255, 255), (cx, cy), 40)
+
         elif cell == "empty":
-            pygame.draw.rect(self.screen, (255, 165, 0), (x, y, self.tile_size, self.tile_size))
+            pygame.draw.rect(self.screen, (255, 255, 255), (x, y, self.tile_size, self.tile_size))
 
         # Border of each cell
-        pygame.draw.rect(self.screen, (220, 220, 220), (x, y, self.tile_size, self.tile_size), width=1)
+        pygame.draw.rect(self.screen, (255, 255, 255), (x, y, self.tile_size, self.tile_size), width=2)
