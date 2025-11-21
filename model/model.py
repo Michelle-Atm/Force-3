@@ -14,3 +14,7 @@ class GameModel:
         }
         self.current_color = None # current color piece
         self.mode = None  # current game mode
+
+    # TODO : Move Logic
+
+    # TODO : Implement AI

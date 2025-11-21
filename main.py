@@ -1,4 +1,3 @@
-# TODO: Build the Controller, Model and View
 import pygame
 from view.view import GameView
 from model.model import GameModel
