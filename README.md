@@ -9,6 +9,8 @@
 
 ---
 
+![Image du Force 3](https://escaleajeux.fr/f/forc3_01.jpg "Force 3")
+
 **Matériel :**
 * plateau carré de 9 cases
 * 6 pions ronds (3 d'une couleur et 3 d'une autre)
