@@ -2,22 +2,25 @@
 import pygame
 from view.view import GameView
 from model.model import GameModel
+from controller.controller import GameController
 
 # Initialize pygame
 pygame.init()
 
 # Set the height and width
-size = [1080, 600]
-screen = pygame.display.set_mode(size)
+screen = pygame.display.set_mode((1080, 600))
 
 model = GameModel()
 view = GameView(screen, model)
+controller = GameController(model, view)
 
 running = True
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
+
+        controller.handle_event(event)
 
     view.draw()
 

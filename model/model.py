@@ -1,5 +1,6 @@
 from .board import Board, RoundPiece
 
+
 class GameModel:
     def __init__(self):
         self.board = Board()
@@ -11,4 +12,5 @@ class GameModel:
             "black": self.players["black"][:],
             "white": self.players["white"][:],
         }
-        self.current = None # current color
+        self.current_color = None # current color piece
+        self.mode = None  # current game mode
