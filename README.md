@@ -9,7 +9,8 @@
 
 ---
 
-![Image du Force 3](https://escaleajeux.fr/f/forc3_01.jpg "Force 3")
+<img src="https://escaleajeux.fr/f/forc3_01.jpg" style="display:block; margin: auto" width="200" alt="Image du Force 3">
+
 
 **Matériel :**
 * plateau carré de 9 cases

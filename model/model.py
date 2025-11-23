@@ -1,20 +1,19 @@
-from .board import Board, RoundPiece
+from .board import *
 
 
 class GameModel:
     def __init__(self):
         self.board = Board()
         self.players = {
-            "black": [RoundPiece("black") for _ in range(3)],
-            "white": [RoundPiece("white") for _ in range(3)],
+            "black": ["black" for _ in range(3)],
+            "white": ["white" for _ in range(3)],
         }
-        self.available = {
-            "black": self.players["black"][:],
-            "white": self.players["white"][:],
-        }
-        self.current_color = None # current color piece
-        self.mode = None  # current game mode
 
-    # TODO : Move Logic
+        self.color = None # Whose turn it is
+        self.mode = None  # current game mode (1vCPU, 1v2, CPUvCPU)
 
-    # TODO : Implement AI
+        # Déplacement d'un pion rond déjà en place
+        self.dragging = False
+        self.drag_origin = None  # (row, col)
+        self.drag_offset = (0, 0)
+        self.drag_pixel_pos = None

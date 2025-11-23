@@ -14,8 +14,11 @@ class GameView:
 
         self.state = "main_menu"
         self.buttons = []
-
         self.tile_size = 150
+
+        self.board_offset = (0, 0)
+        self.board_size = (0, 0)
+
         self.clock = pygame.time.Clock()
 
         self.background = pygame.image.load("view/images/img.png").convert()
@@ -48,9 +51,9 @@ class GameView:
         """
         Draw the board
         """
-        self.screen.blit(self.background, (0, 0))
-        board = self.model.board.grid
+        # self.screen.blit(self.background, (0, 0))
 
+        board = self.model.board.grid
         rows, cols = len(board), len(board[0])
 
         board_width = cols * self.tile_size
@@ -60,16 +63,22 @@ class GameView:
         offset_x = (screen_w - board_width) // 2
         offset_y = (screen_h - board_height) // 2
 
+        self.board_offset = (offset_x, offset_y)
+        self.board_size = (board_width, board_height)
+
         for i, row in enumerate(board):
             for j, cell in enumerate(row):
                 x = offset_x + j * self.tile_size
                 y = offset_y + i * self.tile_size
 
                 # Draw tile
-                pygame.draw.rect(self.screen, (0, 200, 0), (x, y, self.tile_size, self.tile_size))
+                pygame.draw.rect(self.screen, (200, 165, 0), (x, y, self.tile_size, self.tile_size))
 
                 # Draw content
                 self.draw_piece(cell, x, y)
+
+        if self.model.dragging:
+            self.draw_dragged_piece()
 
     def draw_piece(self, cell: str, x: int, y: int):
         """
@@ -92,3 +101,19 @@ class GameView:
 
         # Border of each cell
         pygame.draw.rect(self.screen, (255, 255, 255), (x, y, self.tile_size, self.tile_size), width=2)
+
+    def draw_dragged_piece(self):
+        piece_color = self.model.color
+
+        if not piece_color:
+            return
+
+        if not self.model.drag_pixel_pos:
+            return
+
+        mx, my = self.model.drag_pixel_pos
+
+        color_rgb = (0, 0, 0) if piece_color == "black" else (255, 255, 255)
+
+        pygame.draw.circle(self.screen, color_rgb, (mx, my), 40)
+
