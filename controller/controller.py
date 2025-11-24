@@ -59,7 +59,6 @@ class GameController:
             self.handle_board_click(pos)
 
     def handle_board_click(self, pos):
-        # TODO : Board interactions
         ox, oy = self.view.board_offset
         tile_size = self.view.tile_size
 
