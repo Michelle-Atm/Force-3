@@ -2,11 +2,19 @@ import pygame
 
 
 class GameController:
+    """
+    :param model: GameModel
+    :param view: GameView
+    """
     def __init__(self, model, view):
         self.model = model
         self.view = view
 
     def handle_event(self, event):
+        """
+        Handles mouse events
+        :param event: pygame.event.Event
+        """
         if event.type == pygame.MOUSEBUTTONDOWN:
             self.handle_mouse_click(event.pos)
 
@@ -17,6 +25,10 @@ class GameController:
             self.handle_mouse_up(event.pos)
 
     def handle_mouse_click(self, pos):
+        """
+        Handles mouse click events on the menu
+        :param pos: Mouse position (x, y)
+        """
         state = self.view.state
         buttons = self.view.buttons
 
@@ -59,6 +71,10 @@ class GameController:
             self.handle_board_click(pos)
 
     def handle_board_click(self, pos):
+        """
+        Handles mouse click events on the board
+        :param pos: mouse position (x, y)
+        """
         ox, oy = self.view.board_offset
         tile_size = self.view.tile_size
 
@@ -82,7 +98,11 @@ class GameController:
 
         self.on_cell_clicked(row, col)
 
-    def on_cell_clicked(self, row, col):
+    def on_cell_clicked(self, row: int, col: int):
+        """
+        :param row: cell's x coordinate
+        :param col: cell's y coordinate
+        """
         cell = self.model.board.grid[row][col]  # "white" / "black" / None
         current_color = self.model.color
 
@@ -98,7 +118,11 @@ class GameController:
         if cell == current_color:
             self.start_drag(row, col)
 
-    def start_drag(self, row, col):
+    def start_drag(self, row: int, col: int):
+        """
+        :param row: cell's x coordinate
+        :param col: cell's y coordinate
+        """
         board = self.model.board.grid
 
         self.model.dragging = True
@@ -109,9 +133,17 @@ class GameController:
         board[row][col] = None
 
     def handle_drag_motion(self, pos):
+        """
+        Handles mouse pixel position on the board
+        :param pos: mouse position (x, y)
+        """
         self.model.drag_pixel_pos = pos
 
     def handle_mouse_up(self, pos):
+        """
+        Handles mouse up events on the board
+        :param pos: mouse position (x, y)
+        """
         # Convert pixel to grid
         ox, oy = self.view.board_offset
         tile = self.view.tile_size
@@ -138,12 +170,17 @@ class GameController:
         self.reset_drag_state()
 
     def cancel_drag(self):
-        # Put piece back where it came from
+        """
+        Put piece back where it came from
+        """
         row, col = self.model.drag_origin
         self.model.board.grid[row][col] = self.model.color
         self.reset_drag_state()
 
     def reset_drag_state(self):
+        """
+        Reinitialize state of the board
+        """
         self.model.dragging = False
         self.model.drag_origin = None
         self.model.drag_pixel_pos = None

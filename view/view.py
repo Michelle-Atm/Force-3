@@ -3,11 +3,11 @@ from view.menu import Menu
 
 
 class GameView:
+    """
+    :param screen: pygame display surface
+    :param model: GameModel
+    """
     def __init__(self, screen, model):
-        """
-        :param screen: pygame display surface
-        :param model: model
-        """
         self.screen = screen
         self.model = model
         self.menu = Menu(screen)
@@ -103,6 +103,9 @@ class GameView:
         pygame.draw.rect(self.screen, (255, 255, 255), (x, y, self.tile_size, self.tile_size), width=2)
 
     def draw_dragged_piece(self):
+        """
+        Draw the dragged piece in motion
+        """
         piece_color = self.model.color
 
         if not piece_color:
@@ -116,4 +119,3 @@ class GameView:
         color_rgb = (0, 0, 0) if piece_color == "black" else (255, 255, 255)
 
         pygame.draw.circle(self.screen, color_rgb, (mx, my), 40)
-

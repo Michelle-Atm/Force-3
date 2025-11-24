@@ -1,3 +1,4 @@
+from . import board
 from .board import *
 
 
