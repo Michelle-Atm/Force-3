@@ -10,7 +10,7 @@ pygame.init()
 screen = pygame.display.set_mode((1080, 600))
 
 model = GameModel()
-view = GameView(screen, model)
+view = GameView(screen, model) 
 controller = GameController(model, view)
 
 running = True
