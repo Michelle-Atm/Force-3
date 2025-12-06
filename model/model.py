@@ -29,7 +29,7 @@ class GameModel:
         relancer la même configuration (1vCPU / 1v2 / CPUvCPU)."""
         self.board.reset()
         self.players = {"black": 3, "white": 3}
-        self.color = "white"
+        # self.color = "white"
         self.winner = None
         self.dragging = False
         self.drag_origin = None

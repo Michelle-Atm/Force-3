@@ -58,8 +58,10 @@ class GameController:
             user_color = None
             if buttons[0].collidepoint(pos): # User chooses WHITE
                 user_color = "white"
+                self.model.color = "white"
             elif buttons[1].collidepoint(pos): # User chooses BLACK
                 user_color = "black"
+                self.model.color = "black"
 
             if user_color:
                 # Configuration de l'IA selon le choix du joueur
@@ -72,7 +74,7 @@ class GameController:
                     self.model.ai_color = None # Pas d'IA en 1v2
 
                 # IMPORTANT : Blanc commence toujours
-                self.model.color = "white"
+                # self.model.color = "white"
                 
                 self.view.state = "board"
                 self.start_game_check() # <--- DÉMARRAGE AUTO
