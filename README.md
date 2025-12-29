@@ -28,3 +28,10 @@ adversaire n'aura pas le droit d'effectuer au tour suivant le mouvement inverse 
 carrés dans leur position initiale.
 
 **AI :** Min-Max avec élagage alpha-beta.
+
+## Installation et exécution
+
+python3 -m venv venv
+source venv/bin/activate
+pip install pygame
+python3 main.py
